@@ -19,6 +19,7 @@ jobs:
 
       - name: Build .deb package
         run: |
+          ln -sfn ~/theos ./theos
           export THEOS=~/theos
           make package FINALPACKAGE=1 THEOS=~/theos THEOS_MAKE_PATH=~/theos/makefiles
 
