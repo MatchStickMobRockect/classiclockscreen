@@ -16,6 +16,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fakeroot git perl curl build-essential unzip
           bash -c "$(curl -fsSL https://githubusercontent.com)"
+          ls -la ~/theos/makefiles/aggregate.mk
 
       - name: Build .deb package
         run: |
