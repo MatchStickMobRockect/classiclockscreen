@@ -18,10 +18,9 @@ jobs:
           bash -c "$(curl -fsSL https://githubusercontent.com)"
 
       - name: Build .deb package
-        env:
-          THEOS: /home/runner/theos
         run: |
-          make package FINALPACKAGE=1
+          export THEOS=~/theos
+          make package FINALPACKAGE=1 THEOS=~/theos THEOS_MAKE_PATH=~/theos/makefiles
 
       - name: Upload .deb artifact
         uses: actions/upload-artifact@v4
